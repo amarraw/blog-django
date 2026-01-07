@@ -26,6 +26,7 @@ class Blog(models.Model):
     author = models.ForeignKey(User, on_delete=models.CASCADE)
     feature_image = models.ImageField(upload_to='uploads/%Y/%m/%d')
     short_descriptions = models.TextField(max_length=500)
+    detailed_descriptions = models.TextField()
     status = models.CharField(max_length=20,choices=STATUS_CHOICE, default="Draft")
     is_featured = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
